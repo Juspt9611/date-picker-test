@@ -1,8 +1,9 @@
 import { computed, onScopeDispose, ref } from 'vue';
 import { TemporalCalendar, type TemporalCalendarOptions } from '@/core/calendar/TemporalCalendar';
+import type { Calendar } from '@/core/calendar/Calendar';
 
 export function useCalendar(options?: TemporalCalendarOptions) {
-  const engine = new TemporalCalendar(options);
+  const engine: Calendar = new TemporalCalendar(options);
   const tick = ref(0);
 
   const unsub = engine.subscribe(() => {

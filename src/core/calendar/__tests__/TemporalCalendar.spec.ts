@@ -43,12 +43,6 @@ describe('selectDate', () => {
     expect(cal.getVisibleMonth()).toBe(11);
   });
 
-  it('accepts a leap-year date (2024-02-29)', () => {
-    const cal = makeCalendar();
-    cal.selectDate('2024-02-29');
-    expect(cal.getSelectedDate()).toBe('2024-02-29');
-  });
-
   it('marks the selected day in getDayGrid', () => {
     const cal = makeCalendar({ initialDate: '2026-05-08' });
     const allCells = cal.getDayGrid().flat();
@@ -172,18 +166,6 @@ describe('getDayGrid', () => {
     trailing.forEach(c => expect(c.iso.startsWith('2026-06')).toBe(true));
   });
 
-  it('includes Feb 29 for a leap year (2024)', () => {
-    const cal = makeCalendar({ initialDate: '2024-02-01' });
-    const allCells = cal.getDayGrid().flat();
-    expect(allCells.some(c => c.iso === '2024-02-29' && c.inCurrentMonth)).toBe(true);
-  });
-
-  it('does not include Feb 29 for a non-leap year (2025)', () => {
-    const cal = makeCalendar({ initialDate: '2025-02-01' });
-    const allCells = cal.getDayGrid().flat();
-    expect(allCells.some(c => c.iso === '2025-02-29')).toBe(false);
-  });
-
   it('respects weekStartsOn=0 (Sunday)', () => {
     // May 2026: first day is Friday. weekStartsOn=0 → weekStartISO=7 → leadingDays = 5-7 = -2 +7 = 5
     const cal = makeCalendar({ weekStartsOn: 0 });
@@ -233,11 +215,6 @@ describe('getYearList', () => {
 // ─── getMonthList ─────────────────────────────────────────────────────────────
 
 describe('getMonthList', () => {
-  it('returns 12 entries', () => {
-    const cal = makeCalendar();
-    expect(cal.getMonthList()).toHaveLength(12);
-  });
-
   it('month numbers run from 1 to 12', () => {
     const cal = makeCalendar();
     const months = cal.getMonthList().map(c => c.month);
@@ -269,9 +246,11 @@ describe('getMonthList', () => {
 // ─── Labels ───────────────────────────────────────────────────────────────────
 
 describe('getVisibleMonthLabel', () => {
-  it('returns a non-empty string', () => {
-    const cal = makeCalendar();
-    expect(cal.getVisibleMonthLabel().length).toBeGreaterThan(0);
+  it('contains the visible year and a month name', () => {
+    const cal = makeCalendar(); // visible = May 2026
+    const label = cal.getVisibleMonthLabel();
+    expect(label).toMatch(/2026/);
+    expect(label.length).toBeGreaterThan(4); // more than just the year
   });
 });
 

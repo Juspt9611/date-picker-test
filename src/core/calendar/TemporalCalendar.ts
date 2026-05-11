@@ -128,13 +128,13 @@ export class TemporalCalendar implements Calendar {
     const today = this.now();
     const selectedYear = this.selectedDate?.year ?? null;
     const selectedMonth = this.selectedDate?.month ?? null;
-    const fmt = new Intl.DateTimeFormat(this.locale, { month: 'short' });
 
     return Array.from({ length: 12 }, (_, i) => {
       const month = i + 1;
       return {
         month,
-        label: fmt.format(new Date(this.visible.year, i, 1)),
+        label: Temporal.PlainDate.from({ year: this.visible.year, month, day: 1 })
+          .toLocaleString(this.locale, { month: 'short' }),
         isSelected: month === selectedMonth && this.visible.year === selectedYear,
         isCurrent: month === today.month && this.visible.year === today.year,
       };
@@ -189,22 +189,18 @@ export class TemporalCalendar implements Calendar {
   getWeekdayLabels(): string[] {
     // Any known Monday works as the anchor; 2024-01-01 is a Monday (dayOfWeek=1).
     const monday = Temporal.PlainDate.from('2024-01-01');
-    const fmt = new Intl.DateTimeFormat(this.locale, { weekday: 'short' });
 
     // weekStartsOn uses 0=Sun..6=Sat; convert to a Mon-based offset (Mon=0..Sun=6).
     const offsetFromMonday = (this.weekStartsOn + 6) % 7;
 
-    return Array.from({ length: 7 }, (_, i) => {
-      const date = monday.add({ days: offsetFromMonday + i });
-      // Intl.DateTimeFormat only accepts a JS Date; convert at the boundary.
-      return fmt.format(new Date(date.toString()));
-    });
+    return Array.from({ length: 7 }, (_, i) =>
+      monday.add({ days: offsetFromMonday + i }).toLocaleString(this.locale, { weekday: 'short' }),
+    );
   }
 
   getVisibleMonthLabel(): string {
-    return new Intl.DateTimeFormat(this.locale, { month: 'long', year: 'numeric' }).format(
-      new Date(this.visible.year, this.visible.month - 1, 1),
-    );
+    return Temporal.PlainDate.from({ year: this.visible.year, month: this.visible.month, day: 1 })
+      .toLocaleString(this.locale, { month: 'long', year: 'numeric' });
   }
 
   getYearPageLabel(): string {

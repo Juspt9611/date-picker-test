@@ -207,12 +207,17 @@ function onYearPick(year: number) {
   --dp-border: var(--color-border);
   --dp-radius: 0.375rem;
   --dp-cell-size: 2.25rem;
-  --dp-selected-bg: var(--vt-c-indigo, #3451b2);
-  --dp-selected-fg: #fff;
+  --dp-selected-bg: var(--vt-c-indigo);
+  --dp-selected-fg: var(--vt-c-white);
   --dp-hover-bg: var(--color-background-mute);
   --dp-current-outline: 2px solid var(--color-border);
   --dp-popover-shadow: 0 8px 24px rgb(0 0 0 / 0.12);
   --dp-input-radius: var(--dp-radius);
+  --dp-font-size-input: 0.9375rem;
+  --dp-font-size-header: 0.9375rem;
+  --dp-font-size-nav: 1.25rem;
+  --dp-font-size-cell: 0.875rem;
+  --dp-font-size-weekday: 0.75rem;
 
   position: relative;
   display: inline-block;
@@ -228,7 +233,7 @@ function onYearPick(year: number) {
   border-radius: var(--dp-input-radius);
   background: var(--dp-bg);
   color: var(--dp-fg);
-  font-size: 0.9375rem;
+  font-size: var(--dp-font-size-input);
   cursor: pointer;
   outline: none;
   box-sizing: border-box;
@@ -274,7 +279,7 @@ function onYearPick(year: number) {
   border-radius: var(--dp-radius);
   background: transparent;
   color: var(--dp-fg);
-  font-size: 1.25rem;
+  font-size: var(--dp-font-size-nav);
   cursor: pointer;
   transition: background 120ms ease;
 }
@@ -295,7 +300,7 @@ function onYearPick(year: number) {
   border-radius: var(--dp-radius);
   background: transparent;
   color: var(--dp-fg);
-  font-size: 0.9375rem;
+  font-size: var(--dp-font-size-header);
   font-weight: 600;
   cursor: pointer;
   text-align: center;

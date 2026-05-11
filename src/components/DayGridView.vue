@@ -82,7 +82,7 @@ const focusableIso = computed(() => {
   align-items: center;
   justify-content: center;
   height: var(--dp-cell-size, 2.25rem);
-  font-size: 0.75rem;
+  font-size: var(--dp-font-size-weekday);
   font-weight: 600;
   color: var(--dp-fg-muted, var(--color-text));
   opacity: 0.6;
@@ -99,7 +99,7 @@ const focusableIso = computed(() => {
   border-radius: var(--dp-radius, 0.375rem);
   background: transparent;
   color: var(--dp-fg, var(--color-text));
-  font-size: 0.875rem;
+  font-size: var(--dp-font-size-cell);
   cursor: pointer;
   transition: background 120ms ease;
 }
@@ -125,11 +125,11 @@ const focusableIso = computed(() => {
 
 .day-grid__cell--selected {
   background: var(--dp-selected-bg, var(--vt-c-indigo));
-  color: var(--dp-selected-fg, #fff);
+  color: var(--dp-selected-fg);
   font-weight: 600;
 }
 
 .day-grid__cell--current.day-grid__cell--selected {
-  outline-color: var(--dp-selected-fg, #fff);
+  outline-color: var(--dp-selected-fg);
 }
 </style>
